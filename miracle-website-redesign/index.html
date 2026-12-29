@@ -69,6 +69,35 @@ body.show-grid #overlay{display:grid}
 nav .links{display:none}.textlink{display:inline-block;margin:var(--s3) 0 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}
 h1 .ch,.fade{opacity:1;transform:none;filter:none}}
+
+/* Components (Uiverse-style patterns) */
+.cmp-grid{grid-column:1/13;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.cmp{border:1px solid var(--line);border-radius:20px;padding:var(--s4)}
+.cmp h3{margin:0 0 var(--s3);font-size:var(--fs-body)}
+.cmp p{color:var(--soft);line-height:1.5}
+.switch{position:relative;width:56px;height:30px;display:inline-block}
+.switch input{opacity:0;width:0;height:0}
+.switch i{position:absolute;inset:0;border-radius:999px;background:var(--line);transition:var(--t-fast);cursor:pointer}
+.switch i:before{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;border-radius:50%;background:#fff;transition:var(--t-fast) var(--ease)}
+.switch input:checked+i{background:var(--accent)}.switch input:checked+i:before{transform:translateX(26px)}
+.switch input:focus-visible+i{outline:3px solid var(--accent);outline-offset:3px}
+.loader{width:34px;height:34px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--accent);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.progress{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width 1s var(--ease)}
+.chip{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-weight:700;font-size:var(--fs-small);margin:0 var(--s2) var(--s2) 0}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tabs{display:flex;gap:var(--s2);margin-bottom:var(--s3)}
+.tabs button{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
+.tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+details.acc{border-top:1px solid var(--line);padding:var(--s3) 0}
+details.acc summary{font-weight:800;cursor:pointer;list-style:none}
+details.acc p{color:var(--soft);line-height:1.5}
+.searchbox{display:flex;gap:var(--s2);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px var(--s3);align-items:center}
+.searchbox input{flex:1;background:transparent;border:0;color:var(--ink);font:inherit;outline:none;min-width:0}
+.searchbox button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:800;cursor:pointer}
+.toast{border:1px solid var(--accent);border-radius:16px;padding:var(--s3);font-weight:700}
+@media(max-width:700px){.cmp-grid{grid-template-columns:1fr}}
 </style></head><body>
 <div id="overlay" aria-hidden="true"></div>
 <nav class="grid"><div class="logo">✦ Miracle</div>
@@ -105,6 +134,30 @@ h1 .ch,.fade{opacity:1;transform:none;filter:none}}
 <div class="stage"><h3 id="presetName">Wagon Wheel</h3><p id="presetDesc">Drag-and-convert wheel around the cursor.</p></div>
 </div></section>
 
+
+<section class="grid" id="components"><div style="grid-column:1/13">
+<h2>Built from components.</h2>
+<p class="sub">Reusable UI components in the Uiverse style — switch, loader, progress, chips, tabs, accordion, search and toast. Same accent, same timing, everywhere.</p>
+<div class="cmp-grid">
+<div class="cmp"><h3>Toggle switch</h3><p>Glass / Solid appearance</p>
+<label class="switch"><input type="checkbox" id="glassToggle" checked aria-label="Glass appearance"><i></i></label>
+<p id="glassState">Glass on</p></div>
+<div class="cmp"><h3>Loader + progress</h3><div class="loader" aria-label="Loading"></div>
+<p>Converting photo.jpg → PNG</p><div class="progress"><i id="convBar"></i></div><p id="convPct">0%</p></div>
+<div class="cmp"><h3>Format chips</h3><div id="chips"></div><p id="chipOut">Selected: PNG</p></div>
+<div class="cmp"><h3>Tabs</h3><div class="tabs" id="cmpTabs">
+<button class="on">Mac</button><button>Windows</button></div><p id="tabOut">Finder. Shift. A new format.</p></div>
+<div class="cmp"><h3>Search</h3><form class="searchbox" id="toolSearch">
+<input id="toolQuery" placeholder="Search 608 tools…" aria-label="Search tools"><button>Search</button></form>
+<p id="searchOut">Try “json”, “pdf” or “image”.</p></div>
+<div class="cmp"><h3>Toast</h3><div class="toast" id="toast">✓ Saved beside the original</div>
+<p><button class="btn" id="toastBtn" type="button">Show toast <span class="arrow">→</span></button></p></div>
+<div class="cmp" style="grid-column:1/-1"><h3>Accordion</h3>
+<details class="acc"><summary>Does Miracle upload my files?</summary><p>No. Processing happens on your computer. Zero uploads.</p></details>
+<details class="acc"><summary>How many tools are included?</summary><p>608 tools across 12 categories.</p></details>
+<details class="acc"><summary>Which platforms are supported?</summary><p>Mac (Apple Silicon, macOS 13 or later) and Windows (x64 and ARM64).</p></details>
+</div>
+</div></div></section>
 <section class="grid" id="download"><div style="grid-column:1/13"><h2>Download Miracle</h2>
 <div class="downloads">
 <div class="card"><b>For your Mac.</b><p>Finder. Shift. A new format.<br>Apple Silicon · macOS 13 or later</p>
@@ -192,4 +245,24 @@ let visible=true,t=0;new IntersectionObserver(e=>visible=e[0].isIntersecting).ob
 (function loop(){requestAnimationFrame(loop);if(!visible)return;t+=.008;
 scene.rotation.y=Math.sin(t)*.14;scene.position.y=Math.sin(t*1.4)*.12;renderer.render(scene,cam)})();
 }catch(e){fallback()}};document.body.appendChild(s)})();
+
+// Components behaviour
+const gt=document.getElementById('glassToggle');
+gt.addEventListener('change',()=>document.getElementById('glassState').textContent=gt.checked?'Glass on':'Solid on');
+let pct=0;const bar=document.getElementById('convBar'),pctEl=document.getElementById('convPct');
+setInterval(()=>{pct=pct>=100?0:pct+10;bar.style.width=pct+'%';pctEl.textContent=pct+'%'},700);
+const chipBox=document.getElementById('chips');
+['PNG','WebP','HEIC','PDF','MP4','JSON'].forEach((f,i)=>{const c=document.createElement('button');
+c.className='chip'+(i?'':' on');c.textContent=f;c.onclick=()=>{chipBox.querySelectorAll('.chip').forEach(o=>o.classList.remove('on'));
+c.classList.add('on');document.getElementById('chipOut').textContent='Selected: '+f};chipBox.appendChild(c)});
+document.querySelectorAll('#cmpTabs button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('#cmpTabs button').forEach(o=>o.classList.remove('on'));b.classList.add('on');
+document.getElementById('tabOut').textContent=b.textContent==='Mac'?'Finder. Shift. A new format.':'Drag. Tap Shift. Slide to a new form. All local.'});
+document.getElementById('toolSearch').addEventListener('submit',e=>{e.preventDefault();
+const q=document.getElementById('toolQuery').value.trim().toLowerCase();
+const hit=cats.find(([n])=>n.toLowerCase().includes(q));
+document.getElementById('searchOut').textContent=q?(hit?hit[0]+': '+hit[1]+' tools':'No category matches “'+q+'”.'):'Type a tool or category.'});
+const toast=document.getElementById('toast');
+document.getElementById('toastBtn').onclick=()=>{toast.textContent='✓ Conversion complete — saved beside the original';
+toast.style.opacity='0';requestAnimationFrame(()=>{toast.style.transition='opacity 300ms';toast.style.opacity='1'})};
 </script></body></html>
