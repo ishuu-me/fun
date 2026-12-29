@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Miracle — 608 tools. Zero uploads.</title>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Satoshi,system-ui,sans-serif;background:#05060f;color:#f5f7ff;overflow-x:hidden}
+h1,h2,h3{font-family:"Clash Display",Satoshi,sans-serif;letter-spacing:-.02em}
+#shader{position:fixed;inset:0;z-index:-2;width:100%;height:100%}
+.veil{position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 600px at 80% 0%,rgba(59,91,219,.35),transparent),radial-gradient(800px 600px at 0% 40%,rgba(14,116,144,.30),transparent),linear-gradient(rgba(5,6,15,.25),#05060f 88%)}
+nav{position:sticky;top:14px;z-index:10;margin:14px auto;max-width:1120px;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(18px)}
+nav b{font-size:20px}nav a{color:#dbe2ff;text-decoration:none;margin-left:22px;font-weight:700}nav .cta{background:#4f6ef7;color:white;padding:10px 18px;border-radius:999px}
+.wrap{max-width:1120px;margin:auto;padding:0 22px}
+.hero{text-align:center;padding:96px 0 70px}.pill{display:inline-block;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.25);font-weight:800;color:#b9c6ff}
+h1{font-size:clamp(52px,9vw,104px);line-height:.95;margin:26px 0 18px}h1 em{font-style:normal;background:linear-gradient(90deg,#8fb0ff,#67e8f9,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(18px,2.4vw,24px);color:#c9d2f5;max-width:760px;margin:auto;line-height:1.55}
+.btns{margin-top:36px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}.btn{padding:16px 28px;border-radius:999px;font-weight:900;text-decoration:none;transition:.25s}.btn:hover{transform:translateY(-3px)}
+.primary{background:#4f6ef7;color:#fff;box-shadow:0 18px 44px rgba(79,110,247,.45)}.ghost{background:rgba(255,255,255,.09);color:#fff;border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(14px)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:64px 0}.stat,.card{padding:26px;border-radius:28px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(16px)}
+.stat b{font-size:42px;display:block}.stat span{color:#aeb9e8;font-weight:700}
+section{padding:70px 0}h2{font-size:clamp(36px,5vw,58px);margin:0 0 14px}.sub{color:#c9d2f5;font-size:19px;line-height:1.6;max-width:720px}
+.reveal{opacity:0;transform:translateY(34px);transition:all .8s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+.wheelbox{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+.wheel{width:min(420px,88vw);aspect-ratio:1;margin:auto;border-radius:50%;position:relative;background:radial-gradient(circle,rgba(255,255,255,.14),rgba(255,255,255,.04) 62%,transparent);border:1px solid rgba(255,255,255,.25);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.wheel button{position:absolute;transform:translate(-50%,-50%);border:1px solid rgba(255,255,255,.3);background:rgba(15,20,45,.82);color:#fff;padding:13px 18px;border-radius:999px;font-weight:900;cursor:pointer;transition:.25s}.wheel button:hover,.wheel button.on{background:#4f6ef7;box-shadow:0 12px 32px rgba(79,110,247,.55)}
+.centre{position:absolute;inset:36%;display:grid;place-items:center;text-align:center;border-radius:50%;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.3);font-weight:900;padding:12px}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{transition:.3s}.card:hover{transform:translateY(-6px);background:rgba(255,255,255,.11)}.card b{font-size:30px}.card p{color:#b9c4ee;line-height:1.5}
+.presets{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}.presets button{padding:12px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-weight:900;cursor:pointer}.presets button.on{background:#4f6ef7}
+.stage{min-height:220px;display:grid;place-items:center;text-align:center}.stage h3{font-size:44px;margin:0}.stage p{color:#c9d2f5;font-size:19px}
+.marquee{overflow:hidden;white-space:nowrap;padding:26px 0;border-block:1px solid rgba(255,255,255,.14);font-family:"Clash Display";font-size:34px;color:#93a7f5}.marquee div{display:inline-block;animation:slide 26s linear infinite}@keyframes slide{to{transform:translateX(-50%)}}
+.downloads{display:grid;grid-template-columns:1fr 1fr;gap:18px}.downloads .card b{font-size:36px}
+footer{margin-top:70px;padding:70px 0 40px;border-top:1px solid rgba(255,255,255,.14);text-align:center}footer .big{font-family:"Clash Display";font-size:clamp(54px,10vw,120px);line-height:1;background:linear-gradient(90deg,#fff,#8fb0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.credits{color:#8d99c9;font-size:14px;line-height:1.8;max-width:900px;margin:26px auto}
+@media(max-width:800px){.stats,.bento{grid-template-columns:1fr 1fr}.wheelbox,.downloads{grid-template-columns:1fr}nav a:not(.cta){display:none}}
+</style></head><body>
+<canvas id="shader"></canvas><div class="veil"></div>
+<nav><b>✦ Miracle</b><div><a href="#tools">Tools</a><a href="#wheel">Shift Wheel</a><a href="#presets">Presets</a><a class="cta" href="#download">Download</a></div></nav>
+<div class="wrap">
+<header class="hero">
+<span class="pill">608 TOOLS · ZERO UPLOADS · ON YOUR MAC</span>
+<h1>Drop a file.<br><em>Pick what's next.</em></h1>
+<p>Convert, edit, compress, OCR and create — right on your computer. No uploads, no accounts, no waiting for a server. One key decides.</p>
+<div class="btns"><a class="btn primary" href="#download">Download for Mac</a><a class="btn ghost" href="#wheel">Try the Shift wheel ↓</a></div>
+<div class="stats">
+<div class="stat"><b data-count="608">0</b><span>Tools</span></div>
+<div class="stat"><b data-count="12">0</b><span>Categories</span></div>
+<div class="stat"><b data-count="6">0</b><span>Presets</span></div>
+<div class="stat"><b>0</b><span>Uploads</span></div></div>
+</header>
+
+<section id="wheel" class="reveal"><div class="wheelbox">
+<div><h2>Drag it. One key decides.</h2><p class="sub">Select a file in Finder, tap <b>Shift</b>, and the conversion wheel opens around your cursor. Try it here — pick a format.</p>
+<p class="sub" id="wheelResult">photo.jpg → <b>PNG</b> · saved beside the original</p></div>
+<div class="wheel" id="wheelEl"><div class="centre">photo.jpg<br>⇧ Shift</div></div>
+</div></section>
+
+<div class="marquee"><div>IMAGES ✦ PDF ✦ DEVELOPER ✦ TEXT ✦ MEDIA ✦ DATA ✦ DESIGN ✦ FILES ✦ UTILITIES ✦ BUSINESS ✦ SOCIAL ✦ SECURITY ✦&nbsp;IMAGES ✦ PDF ✦ DEVELOPER ✦ TEXT ✦ MEDIA ✦ DATA ✦ DESIGN ✦ FILES ✦ UTILITIES ✦ BUSINESS ✦ SOCIAL ✦ SECURITY ✦&nbsp;</div></div>
+
+<section id="tools" class="reveal"><h2>Every file job.<br>One app.</h2><p class="sub">A bento of the 12 categories — counts verified from the app itself.</p>
+<div class="bento" id="bento"></div></section>
+
+<section id="presets" class="reveal"><h2>Your workflow.<br>Your shape.</h2><p class="sub">Switch presets instantly. Files, history and settings carry over.</p>
+<div class="presets" id="presetBtns"></div>
+<div class="card stage"><div><h3 id="presetName">Wagon Wheel</h3><p id="presetDesc">Drag-and-convert wheel around the cursor.</p></div></div></section>
+
+<section id="download" class="reveal"><h2>Download Miracle</h2><div class="downloads">
+<div class="card"><b>For your Mac.</b><p>Finder. Shift. A new format.<br>Apple Silicon · macOS 13 or later</p><a class="btn primary" href="https://github.com/ishuu-me/Miracle/releases">Download .dmg</a></div>
+<div class="card"><b>For Windows.</b><p>Drag. Tap Shift. Slide to a new form. All local.<br>Intel/AMD x64 · Snapdragon ARM64</p><a class="btn ghost" href="https://github.com/ishuu-me/Miracle/releases">Download for Windows</a></div>
+</div></section>
+</div>
+<footer><div class="big">YOUR FILES.<br>YOUR WORKFLOW.<br>YOUR CHOICE.</div>
+<p class="credits">Design study inspired by: Rive (interactive motion) · Inspora & Land-book (landing layouts) · Cosmos (visual references) · Uiverse (UI components) · Fontshare (Clash Display + Satoshi) · Shotbase & Shotreel (product shots) · Dark Mode Design (dark UI) · Unicorn Studio & ShaderGradient (animated gradient) · Neat Icons & Iconoir (icons) · Realtime Colors (palette testing) · LottieFiles (micro-animation) · Dject Studio · Footer Design (big footer) · Slidshift · Typescale (type scale).</p>
+<p class="credits">✦ Miracle · Made by ISH · On-device · Local processing</p></footer>
+<script>
+// Animated shader-like gradient (ShaderGradient / Unicorn Studio inspired)
+const c=document.getElementById('shader'),x=c.getContext('2d');let t=0;
+function size(){c.width=innerWidth;c.height=innerHeight}size();addEventListener('resize',size);
+(function draw(){t+=.008;x.fillStyle='#05060f';x.fillRect(0,0,c.width,c.height);
+const blobs=[[59,91,219,.55],[14,116,144,.5],[109,40,217,.45],[37,99,235,.4]];
+blobs.forEach((b,i)=>{const px=c.width*(.5+.42*Math.sin(t*(.7+i*.23)+i*1.7)),py=c.height*(.42+.36*Math.cos(t*(.6+i*.19)+i)),r=Math.max(c.width,c.height)*.42;
+const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,`rgba(${b[0]},${b[1]},${b[2]},${b[3]})`);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,c.width,c.height)});
+requestAnimationFrame(draw)})();
+// Reveal on scroll + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+e.target.querySelectorAll('[data-count]').forEach(el=>{const end=+el.dataset.count;let n=0;const iv=setInterval(()=>{n+=Math.ceil(end/40);if(n>=end){n=end;clearInterval(iv)}el.textContent=n},24)})}}),{threshold:.18});
+document.querySelectorAll('.reveal,.stats').forEach(el=>io.observe(el));
+// Interactive Shift wheel
+const formats=['PNG','WebP','HEIC','TIFF','AVIF','BMP','PDF','JPG'],wheel=document.getElementById('wheelEl');
+formats.forEach((f,i)=>{const a=i/formats.length*Math.PI*2-Math.PI/2,b=document.createElement('button');b.textContent=f;
+b.style.left=(50+42*Math.cos(a))+'%';b.style.top=(50+42*Math.sin(a))+'%';if(f==='PNG')b.classList.add('on');
+b.onclick=()=>{wheel.querySelectorAll('button').forEach(o=>o.classList.remove('on'));b.classList.add('on');
+wheel.style.transform=`rotate(${i*8}deg)`;document.getElementById('wheelResult').innerHTML=`photo.jpg → <b>${f}</b> · saved beside the original`};
+wheel.appendChild(b)});
+// Bento categories (verified counts)
+const cats=[['Developer',123],['Images',109],['Utilities',80],['PDF',68],['Text',50],['Media',49],['Data',44],['Design',21],['Business',21],['Files',17],['Social',16],['Security',10]];
+document.getElementById('bento').innerHTML=cats.map(([n,v])=>`<div class="card"><b>${v}</b><p>${n} tools</p></div>`).join('');
+// Preset switching
+const presets=[['Wagon Wheel','Drag-and-convert wheel around the cursor.'],['Bar','Compact horizontal toolbar.'],['Bento','Grid of tool tiles.'],['Notch','Notch-area drop target.'],['Shelf','Side shelf for staged files.'],['Command HUD','Keyboard-first command palette.']];
+const pb=document.getElementById('presetBtns');
+presets.forEach(([n,d],i)=>{const b=document.createElement('button');b.textContent=n;if(!i)b.classList.add('on');
+b.onclick=()=>{pb.querySelectorAll('button').forEach(o=>o.classList.remove('on'));b.classList.add('on');
+document.getElementById('presetName').textContent=n;document.getElementById('presetDesc').textContent=d};pb.appendChild(b)});
+</script></body></html>
