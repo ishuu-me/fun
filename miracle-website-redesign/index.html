@@ -1,87 +1,134 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Miracle — 608 tools. Zero uploads.</title>
-<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Satoshi,system-ui,sans-serif;background:#05060f;color:#f5f7ff;overflow-x:hidden}
-h1,h2,h3{font-family:"Clash Display",Satoshi,sans-serif;letter-spacing:-.02em}
-#shader{position:fixed;inset:0;z-index:-2;width:100%;height:100%}
-.veil{position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 600px at 80% 0%,rgba(59,91,219,.35),transparent),radial-gradient(800px 600px at 0% 40%,rgba(14,116,144,.30),transparent),linear-gradient(rgba(5,6,15,.25),#05060f 88%)}
-nav{position:sticky;top:14px;z-index:10;margin:14px auto;max-width:1120px;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(18px)}
-nav b{font-size:20px}nav a{color:#dbe2ff;text-decoration:none;margin-left:22px;font-weight:700}nav .cta{background:#4f6ef7;color:white;padding:10px 18px;border-radius:999px}
-.wrap{max-width:1120px;margin:auto;padding:0 22px}
-.hero{text-align:center;padding:96px 0 70px}.pill{display:inline-block;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.25);font-weight:800;color:#b9c6ff}
-h1{font-size:clamp(52px,9vw,104px);line-height:.95;margin:26px 0 18px}h1 em{font-style:normal;background:linear-gradient(90deg,#8fb0ff,#67e8f9,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{font-size:clamp(18px,2.4vw,24px);color:#c9d2f5;max-width:760px;margin:auto;line-height:1.55}
-.btns{margin-top:36px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}.btn{padding:16px 28px;border-radius:999px;font-weight:900;text-decoration:none;transition:.25s}.btn:hover{transform:translateY(-3px)}
-.primary{background:#4f6ef7;color:#fff;box-shadow:0 18px 44px rgba(79,110,247,.45)}.ghost{background:rgba(255,255,255,.09);color:#fff;border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(14px)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:64px 0}.stat,.card{padding:26px;border-radius:28px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(16px)}
-.stat b{font-size:42px;display:block}.stat span{color:#aeb9e8;font-weight:700}
-section{padding:70px 0}h2{font-size:clamp(36px,5vw,58px);margin:0 0 14px}.sub{color:#c9d2f5;font-size:19px;line-height:1.6;max-width:720px}
-.reveal{opacity:0;transform:translateY(34px);transition:all .8s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
-.wheelbox{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
-.wheel{width:min(420px,88vw);aspect-ratio:1;margin:auto;border-radius:50%;position:relative;background:radial-gradient(circle,rgba(255,255,255,.14),rgba(255,255,255,.04) 62%,transparent);border:1px solid rgba(255,255,255,.25);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-.wheel button{position:absolute;transform:translate(-50%,-50%);border:1px solid rgba(255,255,255,.3);background:rgba(15,20,45,.82);color:#fff;padding:13px 18px;border-radius:999px;font-weight:900;cursor:pointer;transition:.25s}.wheel button:hover,.wheel button.on{background:#4f6ef7;box-shadow:0 12px 32px rgba(79,110,247,.55)}
-.centre{position:absolute;inset:36%;display:grid;place-items:center;text-align:center;border-radius:50%;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.3);font-weight:900;padding:12px}
-.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{transition:.3s}.card:hover{transform:translateY(-6px);background:rgba(255,255,255,.11)}.card b{font-size:30px}.card p{color:#b9c4ee;line-height:1.5}
-.presets{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}.presets button{padding:12px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-weight:900;cursor:pointer}.presets button.on{background:#4f6ef7}
-.stage{min-height:220px;display:grid;place-items:center;text-align:center}.stage h3{font-size:44px;margin:0}.stage p{color:#c9d2f5;font-size:19px}
-.marquee{overflow:hidden;white-space:nowrap;padding:26px 0;border-block:1px solid rgba(255,255,255,.14);font-family:"Clash Display";font-size:34px;color:#93a7f5}.marquee div{display:inline-block;animation:slide 26s linear infinite}@keyframes slide{to{transform:translateX(-50%)}}
-.downloads{display:grid;grid-template-columns:1fr 1fr;gap:18px}.downloads .card b{font-size:36px}
-footer{margin-top:70px;padding:70px 0 40px;border-top:1px solid rgba(255,255,255,.14);text-align:center}footer .big{font-family:"Clash Display";font-size:clamp(54px,10vw,120px);line-height:1;background:linear-gradient(90deg,#fff,#8fb0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.credits{color:#8d99c9;font-size:14px;line-height:1.8;max-width:900px;margin:26px auto}
-@media(max-width:800px){.stats,.bento{grid-template-columns:1fr 1fr}.wheelbox,.downloads{grid-template-columns:1fr}nav a:not(.cta){display:none}}
+:root{
+--accent:#3f5de0;--bg:#070912;--ink:#f4f6ff;--soft:#c3cbeb;--line:rgba(195,203,235,.22);
+--cols:12;--gap:24px;--margin:72px;
+--s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:48px;--s6:96px;
+--fs-head:clamp(2.75rem,6.2vw,5.5rem);--fs-body:1.125rem;--fs-small:.8125rem;
+--ease:cubic-bezier(.2,.7,.2,1);--t-fast:150ms;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+a{color:inherit}.grid{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:var(--gap);margin:0 var(--margin)}
+nav{padding:var(--s4) 0}nav .logo{grid-column:1/4;font-weight:800;font-size:var(--fs-body)}
+nav .links{grid-column:9/13;text-align:right}nav a{text-decoration:none;margin-left:var(--s4);font-size:var(--fs-small);font-weight:600;color:var(--soft)}
+.hero{min-height:92vh;align-items:center;position:relative}
+.hero-copy{grid-column:1/8;position:relative;z-index:2}
+.eyebrow{font-size:var(--fs-small);font-weight:800;letter-spacing:.14em;color:var(--soft);text-transform:uppercase}
+h1{font-size:var(--fs-head);line-height:1.02;letter-spacing:-.03em;margin:var(--s4) 0;font-weight:800}
+h1 .accent{color:var(--accent)}
+h1 .ch{display:inline-block;opacity:0;transform:translateY(.35em);filter:blur(8px);animation:rise .7s var(--ease) forwards}
+@keyframes rise{to{opacity:1;transform:none;filter:none}}
+.lede{font-size:var(--fs-body);line-height:1.5;color:var(--soft);max-width:62ch;margin:0 0 var(--s5)}
+.fade{opacity:0;transform:translateY(14px);animation:rise .7s var(--ease) forwards}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;
+padding:var(--s3) var(--s4);border-radius:999px;transition:transform var(--t-fast) var(--ease),background var(--t-fast)}
+.btn .arrow{display:inline-block;transition:transform var(--t-fast) var(--ease)}
+.btn:hover .arrow{transform:translateX(2px)}.btn:active{transform:scale(.97)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.textlink{margin-left:var(--s4);font-weight:600;color:var(--soft);text-decoration:none}
+.textlink:hover{color:var(--ink)}
+#gl{grid-column:8/13;height:560px;position:relative}
+#gl canvas{width:100%;height:100%;display:block}
+.gl-fallback{display:none;height:100%;place-items:center;border:1px solid var(--line);border-radius:24px;color:var(--soft);text-align:center;padding:var(--s4)}
+section{padding:var(--s6) 0}h2{font-size:clamp(2rem,4vw,3.25rem);letter-spacing:-.02em;line-height:1.08;margin:0 0 var(--s3)}
+.sub{font-size:var(--fs-body);line-height:1.5;color:var(--soft);max-width:62ch}
+.stats{grid-column:1/13;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-top:var(--s5)}
+.stat{border-top:2px solid var(--line);padding-top:var(--s3)}.stat b{font-size:2.5rem;display:block}
+.stat span{font-size:var(--fs-small);color:var(--soft);font-weight:600;text-transform:uppercase;letter-spacing:.1em}
+.wheel-wrap{grid-column:1/13;display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);align-items:center}
+.wheel{width:min(420px,88vw);aspect-ratio:1;margin:auto;border-radius:50%;position:relative;border:1px solid var(--line);transition:transform .7s var(--ease)}
+.wheel button{position:absolute;transform:translate(-50%,-50%);border:1px solid var(--line);background:var(--bg);color:var(--ink);
+padding:12px 18px;border-radius:999px;font:inherit;font-weight:800;cursor:pointer;transition:all var(--t-fast) var(--ease)}
+.wheel button:hover{border-color:var(--accent)}.wheel button:active{transform:translate(-50%,-50%) scale(.97)}
+.wheel button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.centre{position:absolute;inset:36%;display:grid;place-items:center;text-align:center;border-radius:50%;border:1px solid var(--line);font-weight:800}
+.bento{grid-column:1/13;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
+.card{border:1px solid var(--line);border-radius:20px;padding:var(--s4);transition:transform var(--t-fast) var(--ease),border-color var(--t-fast)}
+.card:hover{transform:translateY(-2px);border-color:var(--accent)}.card b{font-size:1.875rem}.card p{color:var(--soft);line-height:1.5}
+.presets{display:flex;gap:var(--s2);flex-wrap:wrap;margin:var(--s4) 0}
+.presets button{padding:12px 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);
+font:inherit;font-weight:800;cursor:pointer;transition:all var(--t-fast) var(--ease)}
+.presets button:active{transform:scale(.97)}.presets button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.stage{grid-column:1/13;border:1px solid var(--line);border-radius:24px;padding:var(--s5);text-align:center}
+.stage h3{font-size:2.5rem;margin:0 0 var(--s2)}.stage p{color:var(--soft);font-size:var(--fs-body)}
+.pin{height:200vh}.pin-inner{position:sticky;top:0;min-height:100vh;display:grid;align-items:center}
+.downloads{grid-column:1/13;display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+footer{padding:var(--s6) 0 var(--s5);border-top:1px solid var(--line)}
+footer .big{grid-column:1/13;font-size:clamp(2.5rem,7vw,6rem);font-weight:800;letter-spacing:-.03em;line-height:1.02}
+footer p{grid-column:1/9;color:var(--soft);line-height:1.6;font-size:var(--fs-small)}
+#overlay{position:fixed;inset:0 var(--margin);z-index:50;pointer-events:none;display:none;
+grid-template-columns:repeat(var(--cols),1fr);gap:var(--gap)}
+#overlay i{background:rgba(63,93,224,.14);border-inline:1px solid rgba(63,93,224,.4)}
+body.show-grid #overlay{display:grid}
+@media(max-width:700px){:root{--cols:4;--margin:20px;--gap:16px}
+.hero-copy{grid-column:1/5}#gl{grid-column:1/5;height:340px}
+.stats,.bento{grid-template-columns:1fr 1fr}.wheel-wrap,.downloads{grid-template-columns:1fr}
+nav .links{display:none}.textlink{display:inline-block;margin:var(--s3) 0 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}
+h1 .ch,.fade{opacity:1;transform:none;filter:none}}
 </style></head><body>
-<canvas id="shader"></canvas><div class="veil"></div>
-<nav><b>✦ Miracle</b><div><a href="#tools">Tools</a><a href="#wheel">Shift Wheel</a><a href="#presets">Presets</a><a class="cta" href="#download">Download</a></div></nav>
-<div class="wrap">
-<header class="hero">
-<span class="pill">608 TOOLS · ZERO UPLOADS · ON YOUR MAC</span>
-<h1>Drop a file.<br><em>Pick what's next.</em></h1>
-<p>Convert, edit, compress, OCR and create — right on your computer. No uploads, no accounts, no waiting for a server. One key decides.</p>
-<div class="btns"><a class="btn primary" href="#download">Download for Mac</a><a class="btn ghost" href="#wheel">Try the Shift wheel ↓</a></div>
+<div id="overlay" aria-hidden="true"></div>
+<nav class="grid"><div class="logo">✦ Miracle</div>
+<div class="links"><a href="#tools">Tools</a><a href="#wheel">Shift Wheel</a><a href="#presets">Presets</a><a href="#download">Download</a></div></nav>
+
+<header class="grid hero">
+<div class="hero-copy">
+<p class="eyebrow fade" style="animation-delay:.05s">608 tools · Zero uploads · On your Mac</p>
+<h1 id="headline" aria-label="Drop a file. Pick what's next.">Drop a file. <span class="accent">Pick what's next.</span></h1>
+<p class="lede fade" style="animation-delay:.85s">Convert, edit, compress, OCR and create — right on your computer. No uploads, no accounts, no waiting for a server. One key decides.</p>
+<div class="fade" style="animation-delay:1s"><a class="btn" href="#download">Download for Mac <span class="arrow">→</span></a>
+<a class="textlink" href="#wheel">Try the Shift wheel</a></div>
 <div class="stats">
-<div class="stat"><b data-count="608">0</b><span>Tools</span></div>
-<div class="stat"><b data-count="12">0</b><span>Categories</span></div>
-<div class="stat"><b data-count="6">0</b><span>Presets</span></div>
-<div class="stat"><b>0</b><span>Uploads</span></div></div>
+<div class="stat"><b>608</b><span>Tools</span></div><div class="stat"><b>12</b><span>Categories</span></div>
+<div class="stat"><b>6</b><span>Presets</span></div><div class="stat"><b>0</b><span>Uploads</span></div></div>
+</div>
+<div id="gl" aria-hidden="true"><div class="gl-fallback" id="glFallback">Miracle app preview<br>608 tools · on-device</div></div>
 </header>
 
-<section id="wheel" class="reveal"><div class="wheelbox">
-<div><h2>Drag it. One key decides.</h2><p class="sub">Select a file in Finder, tap <b>Shift</b>, and the conversion wheel opens around your cursor. Try it here — pick a format.</p>
+<section class="grid" id="wheel"><div class="wheel-wrap">
+<div><h2>Drag it. One key decides.</h2>
+<p class="sub">Select a file in Finder, tap <b>Shift</b>, and the conversion wheel opens around your cursor. Try it here — pick a format.</p>
 <p class="sub" id="wheelResult">photo.jpg → <b>PNG</b> · saved beside the original</p></div>
 <div class="wheel" id="wheelEl"><div class="centre">photo.jpg<br>⇧ Shift</div></div>
 </div></section>
 
-<div class="marquee"><div>IMAGES ✦ PDF ✦ DEVELOPER ✦ TEXT ✦ MEDIA ✦ DATA ✦ DESIGN ✦ FILES ✦ UTILITIES ✦ BUSINESS ✦ SOCIAL ✦ SECURITY ✦&nbsp;IMAGES ✦ PDF ✦ DEVELOPER ✦ TEXT ✦ MEDIA ✦ DATA ✦ DESIGN ✦ FILES ✦ UTILITIES ✦ BUSINESS ✦ SOCIAL ✦ SECURITY ✦&nbsp;</div></div>
+<div class="pin" id="pinSection"><section class="grid pin-inner" id="tools"><div style="grid-column:1/13">
+<h2>Every file job. One app.</h2><p class="sub" id="pinText">A bento of the 12 categories — counts verified from the app itself.</p>
+<div class="bento" id="bento"></div></div></section></div>
 
-<section id="tools" class="reveal"><h2>Every file job.<br>One app.</h2><p class="sub">A bento of the 12 categories — counts verified from the app itself.</p>
-<div class="bento" id="bento"></div></section>
-
-<section id="presets" class="reveal"><h2>Your workflow.<br>Your shape.</h2><p class="sub">Switch presets instantly. Files, history and settings carry over.</p>
+<section class="grid" id="presets"><div style="grid-column:1/13">
+<h2>Your workflow. Your shape.</h2><p class="sub">Switch presets instantly. Files, history and settings carry over.</p>
 <div class="presets" id="presetBtns"></div>
-<div class="card stage"><div><h3 id="presetName">Wagon Wheel</h3><p id="presetDesc">Drag-and-convert wheel around the cursor.</p></div></div></section>
-
-<section id="download" class="reveal"><h2>Download Miracle</h2><div class="downloads">
-<div class="card"><b>For your Mac.</b><p>Finder. Shift. A new format.<br>Apple Silicon · macOS 13 or later</p><a class="btn primary" href="https://github.com/ishuu-me/Miracle/releases">Download .dmg</a></div>
-<div class="card"><b>For Windows.</b><p>Drag. Tap Shift. Slide to a new form. All local.<br>Intel/AMD x64 · Snapdragon ARM64</p><a class="btn ghost" href="https://github.com/ishuu-me/Miracle/releases">Download for Windows</a></div>
+<div class="stage"><h3 id="presetName">Wagon Wheel</h3><p id="presetDesc">Drag-and-convert wheel around the cursor.</p></div>
 </div></section>
-</div>
-<footer><div class="big">YOUR FILES.<br>YOUR WORKFLOW.<br>YOUR CHOICE.</div>
-<p class="credits">Design study inspired by: Rive (interactive motion) · Inspora & Land-book (landing layouts) · Cosmos (visual references) · Uiverse (UI components) · Fontshare (Clash Display + Satoshi) · Shotbase & Shotreel (product shots) · Dark Mode Design (dark UI) · Unicorn Studio & ShaderGradient (animated gradient) · Neat Icons & Iconoir (icons) · Realtime Colors (palette testing) · LottieFiles (micro-animation) · Dject Studio · Footer Design (big footer) · Slidshift · Typescale (type scale).</p>
-<p class="credits">✦ Miracle · Made by ISH · On-device · Local processing</p></footer>
+
+<section class="grid" id="download"><div style="grid-column:1/13"><h2>Download Miracle</h2>
+<div class="downloads">
+<div class="card"><b>For your Mac.</b><p>Finder. Shift. A new format.<br>Apple Silicon · macOS 13 or later</p>
+<a class="btn dl" href="https://github.com/ishuu-me/Miracle/releases">Download .dmg <span class="arrow">→</span></a></div>
+<div class="card"><b>For Windows.</b><p>Drag. Tap Shift. Slide to a new form. All local.<br>Intel/AMD x64 · Snapdragon ARM64</p>
+<a class="btn dl" href="https://github.com/ishuu-me/Miracle/releases">Download for Windows <span class="arrow">→</span></a></div>
+</div></div></section>
+
+<footer><div class="grid"><div class="big">YOUR FILES.<br>YOUR WORKFLOW.<br>YOUR CHOICE.</div>
+<p>✦ Miracle · Made by ISH · On-device · Local processing<br>
+Design study inspired by Rive, Inspora, Land-book, Cosmos, Uiverse, Fontshare, Shotbase, Dark Mode Design, Unicorn Studio, Neat Icons, Realtime Colors, LottieFiles, Dject Studio, ShaderGradient, Footer Design, Slidshift, Typescale, Iconoir and Shotreel.</p>
+</div></footer>
+
 <script>
-// Animated shader-like gradient (ShaderGradient / Unicorn Studio inspired)
-const c=document.getElementById('shader'),x=c.getContext('2d');let t=0;
-function size(){c.width=innerWidth;c.height=innerHeight}size();addEventListener('resize',size);
-(function draw(){t+=.008;x.fillStyle='#05060f';x.fillRect(0,0,c.width,c.height);
-const blobs=[[59,91,219,.55],[14,116,144,.5],[109,40,217,.45],[37,99,235,.4]];
-blobs.forEach((b,i)=>{const px=c.width*(.5+.42*Math.sin(t*(.7+i*.23)+i*1.7)),py=c.height*(.42+.36*Math.cos(t*(.6+i*.19)+i)),r=Math.max(c.width,c.height)*.42;
-const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,`rgba(${b[0]},${b[1]},${b[2]},${b[3]})`);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,c.width,c.height)});
-requestAnimationFrame(draw)})();
-// Reveal on scroll + counters
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
-e.target.querySelectorAll('[data-count]').forEach(el=>{const end=+el.dataset.count;let n=0;const iv=setInterval(()=>{n+=Math.ceil(end/40);if(n>=end){n=end;clearInterval(iv)}el.textContent=n},24)})}}),{threshold:.18});
-document.querySelectorAll('.reveal,.stats').forEach(el=>io.observe(el));
+// 6. Staggered reveal (text exists without JS; split only enhances)
+(function(){const h=document.getElementById('headline');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+let i=0;const walk=node=>{[...node.childNodes].forEach(n=>{if(n.nodeType===3){const f=document.createDocumentFragment();
+[...n.textContent].forEach(ch=>{const s=document.createElement('span');s.className='ch';s.setAttribute('aria-hidden','true');
+s.textContent=ch===' '?'\u00a0':ch;s.style.animationDelay=(i++*30)+'ms';f.appendChild(s)});node.replaceChild(f,n)}
+else if(n.nodeType===1)walk(n)})};walk(h)})();
+// 2. Grid overlay, G key, development only
+const ov=document.getElementById('overlay');for(let i=0;i<12;i++)ov.appendChild(document.createElement('i'));
+if(['localhost','127.0.0.1'].includes(location.hostname)||location.search.includes('dev'))
+addEventListener('keydown',e=>{if(e.key.toLowerCase()==='g')document.body.classList.toggle('show-grid')});
 // Interactive Shift wheel
 const formats=['PNG','WebP','HEIC','TIFF','AVIF','BMP','PDF','JPG'],wheel=document.getElementById('wheelEl');
 formats.forEach((f,i)=>{const a=i/formats.length*Math.PI*2-Math.PI/2,b=document.createElement('button');b.textContent=f;
@@ -98,4 +145,51 @@ const pb=document.getElementById('presetBtns');
 presets.forEach(([n,d],i)=>{const b=document.createElement('button');b.textContent=n;if(!i)b.classList.add('on');
 b.onclick=()=>{pb.querySelectorAll('button').forEach(o=>o.classList.remove('on'));b.classList.add('on');
 document.getElementById('presetName').textContent=n;document.getElementById('presetDesc').textContent=d};pb.appendChild(b)});
+// 8. Download button loading state
+document.querySelectorAll('.dl').forEach(a=>a.addEventListener('click',()=>{const old=a.innerHTML;
+a.innerHTML='Opening download…';setTimeout(()=>{a.innerHTML='✓ Download started';setTimeout(()=>a.innerHTML=old,2400)},900)}));
+// 7. Scroll-linked dark -> light, parallax layers, pinned section content
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const dark=[7,9,18],light=[244,246,255],root=document.documentElement;let ticking=false;
+function frame(){const y=scrollY,h=innerHeight,p=Math.min(1,Math.max(0,y/h));
+const mix=(a,b)=>Math.round(a+(b-a)*p),bg=`rgb(${mix(dark[0],light[0])},${mix(dark[1],light[1])},${mix(dark[2],light[2])})`;
+const ink=p>.55?'#10142b':'#f4f6ff',soft=p>.55?'#3d4670':'#c3cbeb';
+root.style.setProperty('--bg',bg);root.style.setProperty('--ink',ink);root.style.setProperty('--soft',soft);
+const gl=document.getElementById('gl');if(gl)gl.style.transform=`translateY(${y*.12}px)`;
+const pin=document.getElementById('pinSection'),r=pin.getBoundingClientRect();
+const pp=Math.min(1,Math.max(0,-r.top/(pin.offsetHeight-h)));
+document.getElementById('pinText').textContent=pp<.5?
+'A bento of the 12 categories — counts verified from the app itself.':
+'Developer 123 · Images 109 · Utilities 80 · PDF 68 — and 228 more tools.';
+ticking=false}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});frame()})();
+// 5. WebGL glass-card fan (Three.js), loaded after text, DPR capped, pauses off screen
+(function(){const box=document.getElementById('gl'),fb=document.getElementById('glFallback');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fallback(){fb.style.display='grid'}
+if(reduced)return fallback();
+const s=document.createElement('script');s.src='https://unpkg.com/three@0.160.0/build/three.min.js';
+s.onerror=fallback;s.onload=()=>{try{
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(box.clientWidth,box.clientHeight);box.appendChild(renderer.domElement);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,box.clientWidth/box.clientHeight,.1,100);
+cam.position.set(0,0,11);
+const labels=['PNG','PDF','MP4','JSON','HEIC','DOCX','WebP'];
+labels.forEach((label,i)=>{const cv=document.createElement('canvas');cv.width=256;cv.height=360;
+const g=cv.getContext('2d');g.fillStyle='rgba(20,26,54,.92)';g.fillRect(0,0,256,360);
+g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=4;g.strokeRect(6,6,244,348);
+g.fillStyle='#8fb0ff';g.font='800 54px Manrope,sans-serif';g.textAlign='center';g.fillText(label,128,180);
+g.fillStyle='#c3cbeb';g.font='600 26px Manrope,sans-serif';g.fillText('Miracle',128,235);
+const tex=new THREE.CanvasTexture(cv);
+const card=new THREE.Mesh(new THREE.BoxGeometry(1.7,2.4,.07),
+new THREE.MeshPhysicalMaterial({map:tex,roughness:.18,metalness:0,transparent:true,opacity:.96,clearcoat:.7}));
+const off=i-(labels.length-1)/2;card.position.set(off*1.05,Math.abs(off)*-.16,-Math.abs(off)*.55);
+card.rotation.y=off*-.34;card.rotation.z=off*-.06;scene.add(card)});
+scene.add(new THREE.AmbientLight(0xffffff,.85));
+const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(4,6,8);scene.add(key);
+let visible=true,t=0;new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(box);
+(function loop(){requestAnimationFrame(loop);if(!visible)return;t+=.008;
+scene.rotation.y=Math.sin(t)*.14;scene.position.y=Math.sin(t*1.4)*.12;renderer.render(scene,cam)})();
+}catch(e){fallback()}};document.body.appendChild(s)})();
 </script></body></html>
