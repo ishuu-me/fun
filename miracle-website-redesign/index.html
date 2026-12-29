@@ -158,6 +158,246 @@ details.acc p{color:var(--soft);line-height:1.5}
 <details class="acc"><summary>Which platforms are supported?</summary><p>Mac (Apple Silicon, macOS 13 or later) and Windows (x64 and ARM64).</p></details>
 </div>
 </div></div></section>
+
+<section class="grid" id="uiverse"><div style="grid-column:1/13">
+<h2>From your resources.</h2>
+<p class="sub">Actual open-source components from <a href="https://uiverse.io">Uiverse</a> (MIT), embedded with creator credits — not imitations.</p>
+<div class="cmp-grid">
+<div class="cmp"><h3>Loader — alexruix</h3>
+  <div class="uv-loader">
+    <span class="uv-loader-text">loading</span>
+      <span class="uv-load"></span>
+  </div>
+
+<style>
+/* From Uiverse.io by alexruix - Tags: loader */
+.uv-loader {
+  width: 80px;
+  height: 50px;
+  position: relative;
+}
+
+.uv-loader-text {
+  position: absolute;
+  top: 0;
+  padding: 0;
+  margin: 0;
+  color: #C8B6FF;
+  animation: text_713 3.5s ease both infinite;
+  font-size: .8rem;
+  letter-spacing: 1px;
+}
+
+.uv-load {
+  background-color: #9A79FF;
+  border-radius: 50px;
+  display: block;
+  height: 16px;
+  width: 16px;
+  bottom: 0;
+  position: absolute;
+  transform: translateX(64px);
+  animation: loading_713 3.5s ease both infinite;
+}
+
+.uv-load::before {
+  position: absolute;
+  content: "";
+  width: 100%;
+  height: 100%;
+  background-color: #D1C2FF;
+  border-radius: inherit;
+  animation: loading2_713 3.5s ease both infinite;
+}
+
+@keyframes text_713 {
+  0% {
+    letter-spacing: 1px;
+    transform: translateX(0px);
+  }
+
+  40% {
+    letter-spacing: 2px;
+    transform: translateX(26px);
+  }
+
+  80% {
+    letter-spacing: 1px;
+    transform: translateX(32px);
+  }
+
+  90% {
+    letter-spacing: 2px;
+    transform: translateX(0px);
+  }
+
+  100% {
+    letter-spacing: 1px;
+    transform: translateX(0px);
+  }
+}
+
+@keyframes loading_713 {
+  0% {
+    width: 16px;
+    transform: translateX(0px);
+  }
+
+  40% {
+    width: 100%;
+    transform: translateX(0px);
+  }
+
+  80% {
+    width: 16px;
+    transform: translateX(64px);
+  }
+
+  90% {
+    width: 100%;
+    transform: translateX(0px);
+  }
+
+  100% {
+    width: 16px;
+    transform: translateX(0px);
+  }
+}
+
+@keyframes loading2_713 {
+  0% {
+    transform: translateX(0px);
+    width: 16px;
+  }
+
+  40% {
+    transform: translateX(0%);
+    width: 80%;
+  }
+
+  80% {
+    width: 100%;
+    transform: translateX(0px);
+  }
+
+  90% {
+    width: 80%;
+    transform: translateX(15px);
+  }
+
+  100% {
+    transform: translateX(0px);
+    width: 16px;
+  }
+}
+ 
+ 
+
+
+</style>
+<p><a href="https://uiverse.io">uiverse.io</a> · alexruix_big-octopus-60</p></div>
+<div class="cmp"><h3>Bookmark toggle — vinodjangid07</h3><label for="checkboxInput" class="uv-bookmark">
+  <input type="checkbox" id="checkboxInput" />
+  <svg
+    width="15"
+    viewBox="0 0 50 70"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    class="uv-svgIcon"
+  >
+    <path
+      d="M46 62.0085L46 3.88139L3.99609 3.88139L3.99609 62.0085L24.5 45.5L46 62.0085Z"
+      stroke="black"
+      stroke-width="7"
+    ></path>
+  </svg>
+</label>
+
+<style>
+/* From Uiverse.io by vinodjangid07  - Tags: animation, switch, toggle, click, save, pin, bookmark */
+#checkboxInput {
+  display: none;
+}
+.uv-bookmark {
+  cursor: pointer;
+  background-color: teal;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+}
+.uv-svgIcon path {
+  stroke-dasharray: 200 0;
+  stroke-dashoffset: 0;
+  stroke: white;
+  fill: #dddddd00;
+  transition-delay: 0s;
+  transition-duration: 0.5s;
+}
+
+#checkboxInput:checked ~ .uv-svgIcon path {
+  fill: white;
+  animation: bookmark 0.5s linear;
+  transition-delay: 0.5s;
+}
+
+@keyframes bookmark {
+  0% {
+    stroke-dasharray: 0 200;
+    stroke-dashoffset: 80;
+  }
+  100% {
+    stroke-dasharray: 200 0;
+  }
+}
+
+</style>
+    <p>vinodjangid07_breezy-goose-71</p></div>
+<div class="cmp"><h3>Gradient search — vinodjangid07</h3><div class="uv-InputContainer">
+  <input placeholder="Search.." id="input" class="uv-input" name="text" type="text">
+  
+</div>
+<style>
+/* From Uiverse.io by vinodjangid07 - Tags: gradient, input, search */
+.uv-InputContainer {
+  width: 210px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(to bottom,rgb(227, 213, 255),rgb(255, 231, 231));
+  border-radius: 30px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.075);
+}
+
+.uv-input {
+  width: 200px;
+  height: 40px;
+  border: none;
+  outline: none;
+  caret-color: rgb(255, 81, 0);
+  background-color: rgb(255, 255, 255);
+  border-radius: 30px;
+  padding-left: 15px;
+  letter-spacing: 0.8px;
+  color: rgb(19, 19, 19);
+  font-size: 13.4px;
+}
+
+</style>
+<p>vinodjangid07_modern-tiger-48</p></div>
+<div class="cmp" style="grid-column:1/-1"><h3>Card — sahilxkhadka</h3><!-- From Uiverse.io by sahilxkhadka - Tags: card, minimal (adapted to plain CSS, Miracle content) -->
+<div class="uv-miracle-card"><p class="uv-card-num">608 tools · 12 categories</p>
+<div class="uv-card-row"><p>Y Eswar</p><p>✦ Miracle</p></div></div>
+<style>.uv-miracle-card{height:220px;display:flex;flex-direction:column;justify-content:flex-end;
+padding:32px;color:#fff;border-radius:24px;gap:32px;background:linear-gradient(90deg,#3f5de0,#0e7490)}
+.uv-card-num{font-size:24px;font-weight:600;margin:0}.uv-card-row{display:flex;justify-content:space-between}
+.uv-card-row p{font-size:18px;font-weight:600;margin:0}</style><p>sahilxkhadka_clever-catfish-31, adapted to Miracle content</p></div>
+</div></div></section>
 <section class="grid" id="download"><div style="grid-column:1/13"><h2>Download Miracle</h2>
 <div class="downloads">
 <div class="card"><b>For your Mac.</b><p>Finder. Shift. A new format.<br>Apple Silicon · macOS 13 or later</p>
